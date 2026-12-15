@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><title>Company directory</title>
+  <style>.company { padding: 40px; border-bottom: 1px solid #ccc }</style>
+</head>
+<body>
+  <div id="list"></div>
+  <script>
+    const list = document.querySelector('#list');
+    let busy = false, finished = false;
+    async function loadMore() {
+      if (busy || finished) return;
+      busy = true;
+      const rows = await (await fetch(`/api/companies?offset=${list.children.length}`)).json();
+      for (const row of rows) {
+        const item = document.createElement('div');
+        item.className = 'company';
+        for (const key of ['name', 'industry', 'city']) {
+          const part = document.createElement('span');
+          part.className = key;
+          part.textContent = row[key] + ' ';
+          item.append(part);
+        }
+        list.append(item);
+      }
+      if (rows.length === 0) {
+        finished = true;
+        document.body.insertAdjacentHTML('beforeend', '<p id="end-of-list">End of list</p>');
+      }
+      busy = false;
+    }
+    addEventListener('scroll', () => {
+      if (innerHeight + scrollY >= document.body.scrollHeight - 50) loadMore();
+    });
+    loadMore();
+  </script>
+</body>
+</html>

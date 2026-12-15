@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scraping-portfolio"
+version = "1.0.0"
+description = "Four small, tested web-scraping projects and a demo site to run them against."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Muhammad Tahir" }]
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "flask>=3.1",
+    "lxml>=5.3",
+    "pyyaml>=6.0",
+    "requests>=2.32",
+    "selenium>=4.25",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[project.scripts]
+scrape = "scraping_portfolio.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scraping_portfolio"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["browser: needs Chrome"]
