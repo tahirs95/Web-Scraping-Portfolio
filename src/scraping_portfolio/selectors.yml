@@ -1,0 +1,10 @@
+# field: selectors in order of preference. "css@attribute" reads an attribute instead of text.
+sku: ["[data-sku]@data-sku", "#details .sku td"]
+name: ["h1.product-title", "h1"]
+brand: [".byline a", "#details .brand td"]
+price: [".price-now", ".price"]
+rating: [".rating@title", ".rating"]
+review_count: [".review-count"]
+rank: [".best-seller-rank"]
+features: ["#features li"]
+variants: ["#variants [data-variant]@data-variant"]
